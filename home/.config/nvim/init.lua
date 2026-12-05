@@ -75,16 +75,6 @@ require('arborist').setup()
 
 -- LSP
 vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' })
-vim.lsp.config('lua_ls', {
-  settings = {
-    Lua = {
-      workspace = {
-        checkThirdParty = false,
-        library = { vim.env.VIMRUNTIME },
-      },
-    },
-  },
-})
 -- Enable even if not in a project/workspace
 vim.lsp.config('oxlint', {
   root_markers = {},

@@ -1,9 +1,11 @@
 {
-    "diagnostics.globals": [
-        "MiniIcons",
-        "Snacks",
-        "MiniFiles",
-        "MiniPick",
-        "MiniExtra"
-    ]
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "LuaJIT",
+  "runtime.path": ["lua/?.lua", "lua/?/init.lua"],
+  "workspace.checkThirdParty": "Disable",
+  "workspace.library": [
+    "$VIMRUNTIME",
+    "${3rd}/luv/library",
+    "~/.local/share/nvim/site/pack/core/opt"
+  ]
 }
