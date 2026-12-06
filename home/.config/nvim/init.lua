@@ -165,7 +165,12 @@ vim.keymap.set('n', '<leader>ss', function() MiniExtra.pickers.lsp({ scope = 'do
 vim.keymap.set('n', '<leader>sS', function() MiniExtra.pickers.lsp({ scope = 'workspace_symbol' }) end, { desc = 'LSP Workspace Symbols' })
 
 -- MiniFiles
-vim.keymap.set('n', '<leader>e', function() if vim.bo.filetype ~= 'minifiles' then MiniFiles.open(vim.api.nvim_buf_get_name(0)) end end, { desc = 'Open Explorer' })
+local function open_explorer()
+  if vim.bo.filetype ~= 'minifiles' then
+    MiniFiles.open(vim.api.nvim_buf_get_name(0))
+  end
+end
+vim.keymap.set('n', '<leader>e', open_explorer, { desc = 'Open Explorer' })
 -- stylua: ignore end
 
 --
