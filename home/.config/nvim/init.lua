@@ -75,11 +75,6 @@ require('arborist').setup()
 
 -- LSP
 vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' })
--- Enable even if not in a project/workspace
-vim.lsp.config('oxlint', {
-  root_markers = {},
-  workspace_required = false,
-})
 vim.lsp.config('qmlls', { cmd = { 'qmlls6' } })
 vim.lsp.enable({
   'lua_ls',
@@ -88,22 +83,32 @@ vim.lsp.enable({
   'oxlint',
   'qmlls',
 })
-
--- Formatter
-vim.pack.add({ 'https://github.com/stevearc/conform.nvim' })
-require('conform').setup({
-  formatters_by_ft = {
-    lua = { 'stylua' },
-    markdown = { 'oxfmt' },
-    html = { 'oxfmt' },
-    css = { 'oxfmt' },
-    javascript = { 'oxfmt' },
-    typescript = { 'oxfmt' },
-    json = { 'oxfmt' },
-    jsonc = { 'oxfmt' },
-    toml = { 'oxfmt' },
-  },
-  format_on_save = { lsp_format = 'fallback', timeout_ms = 500 },
+-- Specific formatter
+vim.lsp.enable({
+  'stylua',
+  'oxfmt',
+})
+local disable_formatting = {
+  lua_ls = true,
+  tsc = true,
+}
+vim.api.nvim_create_autocmd('LspAttach', {
+  desc = 'Disable formatting on unwanted LSPs when they attach',
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and disable_formatting[client.name] then
+      client.server_capabilities.documentFormattingProvider = false
+      client.server_capabilities.documentRangeFormattingProvider = false
+    end
+  end,
+})
+vim.api.nvim_create_autocmd('BufWritePre', {
+  desc = 'Format on save using whichever attached LSP still supports formatting',
+  callback = function(args)
+    if #vim.lsp.get_clients({ bufnr = args.buf, method = 'textDocument/formatting' }) > 0 then
+      vim.lsp.buf.format({ bufnr = args.buf, timeout_ms = 500 })
+    end
+  end,
 })
 
 -- Code completion
