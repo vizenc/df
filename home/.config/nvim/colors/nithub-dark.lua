@@ -345,6 +345,10 @@ local highlights = {
   MiniDiffSignDelete = { fg = c.diff_delete },
 }
 
+vim.cmd('highlight clear')
+vim.o.termguicolors = true
+vim.g.colors_name = 'nithub-dark'
+
 for group, hl in pairs(highlights) do
   vim.api.nvim_set_hl(0, group, hl)
 end
