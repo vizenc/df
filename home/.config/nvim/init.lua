@@ -45,7 +45,6 @@ vim.o.statuscolumn = '%l %s%C'
 vim.o.signcolumn = 'yes:1'
 
 vim.o.laststatus = 1
-vim.o.rulerformat = '%c  %t%m'
 
 vim.o.cursorline = true
 vim.o.cursorlineopt = 'number'
@@ -78,7 +77,6 @@ vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' })
 vim.lsp.config('qmlls', { cmd = { 'qmlls6' } })
 vim.lsp.enable({
   'lua_ls',
-  'emmet_language_server',
   'tsc',
   'oxlint',
   'qmlls',
@@ -132,6 +130,12 @@ require('mini.extra').setup()
 -- Keymaps
 --
 
+local function open_explorer()
+  if vim.bo.filetype ~= 'minifiles' then
+    MiniFiles.open(vim.api.nvim_buf_get_name(0))
+  end
+end
+
 vim.keymap.set('n', '<Esc>', '<Cmd>nohlsearch<CR>', { desc = 'Remove search highlight' })
 vim.keymap.set('n', '<Leader>bb', '<Cmd>b #<CR>', { desc = 'Switch to other buffer' })
 vim.keymap.set('n', '<leader>gg', '<Cmd>tabnew | term lazygit<CR>i', { desc = 'LazyGit' })
@@ -165,11 +169,6 @@ vim.keymap.set('n', '<leader>ss', function() MiniExtra.pickers.lsp({ scope = 'do
 vim.keymap.set('n', '<leader>sS', function() MiniExtra.pickers.lsp({ scope = 'workspace_symbol' }) end, { desc = 'LSP Workspace Symbols' })
 
 -- MiniFiles
-local function open_explorer()
-  if vim.bo.filetype ~= 'minifiles' then
-    MiniFiles.open(vim.api.nvim_buf_get_name(0))
-  end
-end
 vim.keymap.set('n', '<leader>e', open_explorer, { desc = 'Open Explorer' })
 -- stylua: ignore end
 
@@ -181,7 +180,7 @@ vim.keymap.set('n', '<leader>e', open_explorer, { desc = 'Open Explorer' })
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Briefly highlight yanked text',
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
