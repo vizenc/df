@@ -70,7 +70,7 @@ if status is-interactive
 
   function fish_prompt
     set -l login (set_color -o green)$USER'@'(prompt_hostname)
-    set -l pwd   (set_color -o blue)' '(prompt_pwd)
+    set -l pwd   (set_color -o blue)' '(prompt_pwd -D 2)
     set -l git   (set_color -o cyan)(fish_git_prompt)
     set -l end   (set_color normal)'$ '
 
