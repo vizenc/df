@@ -139,6 +139,11 @@ end
 vim.keymap.set('n', '<Esc>', '<Cmd>nohlsearch<CR>', { desc = 'Remove search highlight' })
 vim.keymap.set('n', '<Leader>bb', '<Cmd>b #<CR>', { desc = 'Switch to other buffer' })
 vim.keymap.set('n', '<leader>gg', '<Cmd>tabnew | term lazygit<CR>i', { desc = 'LazyGit' })
+vim.keymap.set('n', '<leader>gt', '<Cmd>tabnew | term <CR>i', { desc = 'Terminal' })
+for i = 1, 9 do
+  -- stylua: ignore
+  vim.keymap.set({ 'n', 't' }, '<C-Space>' .. i, '<Cmd>tabn ' .. i .. '<CR>', { desc = 'Go to tab ' .. i })
+end
 
 -- Only use this when making a colorscheme
 -- vim.keymap.set('n', '<C-I>', '<Cmd>Inspect<CR>', { desc = 'Inspect highlight group under cursor' })
@@ -204,10 +209,11 @@ vim.api.nvim_create_autocmd('TermOpen', {
 })
 
 vim.api.nvim_create_autocmd('TermClose', {
-  desc = 'Auto-close terminal buffers if the process exits cleanly',
+  desc = 'Delete terminal buffer and switch to tab 1 if the process exits cleanly',
   callback = function(args)
     if vim.v.event.status == 0 and vim.api.nvim_buf_is_valid(args.buf) then
       vim.api.nvim_buf_delete(args.buf, { force = true })
+      vim.cmd('tabn 1')
     end
   end,
 })
