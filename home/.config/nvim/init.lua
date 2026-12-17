@@ -74,9 +74,23 @@ require('arborist').setup()
 -- LSP
 vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' })
 vim.lsp.config('qmlls', { cmd = { 'qmlls6' } })
+vim.lsp.config('vtsls', {
+  settings = {
+    vtsls = {
+      autoUseWorkspaceTsdk = true,
+    },
+    typescript = {
+      tsserver = {
+        -- Helpful if using pnpm or a monorepo where plugins aren't at the top level
+        pluginPaths = { '.' },
+      },
+    },
+  },
+})
 vim.lsp.enable({
   'lua_ls',
-  'tsc',
+  'vtsls',
+  'tailwindcss',
   'oxlint',
   'qmlls',
 })
@@ -87,7 +101,7 @@ vim.lsp.enable({
 })
 local disable_formatting = {
   lua_ls = true,
-  tsc = true,
+  vtsls = true,
 }
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'Disable formatting on unwanted LSPs when they attach',
@@ -215,6 +229,12 @@ vim.api.nvim_create_autocmd('TermClose', {
       vim.api.nvim_buf_delete(args.buf, { force = true })
       vim.cmd('tabn 1')
     end
+  end,
+})
+
+vim.api.nvim_create_autocmd('LspAttach', {
+  callback = function(ev)
+    vim.lsp.document_color.enable(false, { bufnr = ev.buf })
   end,
 })
 
