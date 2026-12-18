@@ -54,6 +54,7 @@ vim.o.cursorlineopt = 'number'
 
 vim.o.winborder = 'rounded'
 vim.o.pumborder = 'rounded'
+vim.o.pumheight = 12
 
 vim.diagnostic.config({
   underline = true,
@@ -165,6 +166,7 @@ end
 -- stylua: ignore start
 vim.keymap.set({ 'n', 'v' }, '<Leader>ca', function() vim.lsp.buf.code_action() end, { desc = 'Code Action' })
 vim.keymap.set('n', '<Leader>cr', function() vim.lsp.buf.rename() end, { desc = 'Rename' })
+vim.keymap.set('n', 'K', function() vim.lsp.buf.hover({ max_width = 83, max_height = 15 }) end, { desc = 'LSP Hover' })
 vim.keymap.set('n', '<leader>pU', function() vim.pack.update() end, { desc = ' Update plugins' })
 
 -- MiniPick & MiniExtra Keymaps
