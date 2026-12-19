@@ -85,6 +85,9 @@ vim.lsp.config('vtsls', {
         -- Helpful if using pnpm or a monorepo where plugins aren't at the top level
         pluginPaths = { '.' },
       },
+      preferences = {
+        importModuleSpecifier = 'non-relative',
+      },
     },
   },
 })
