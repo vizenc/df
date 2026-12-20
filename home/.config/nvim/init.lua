@@ -169,10 +169,32 @@ end
 -- vim.keymap.set('n', '<C-I>', '<Cmd>Inspect<CR>', { desc = 'Inspect highlight group under cursor' })
 
 -- stylua: ignore start
-vim.keymap.set({ 'n', 'v' }, '<Leader>ca', function() vim.lsp.buf.code_action() end, { desc = 'Code Action' })
+
+vim.keymap.del({ 'n', 'x' }, 'gra') -- default code action
+vim.keymap.del('n', 'gri') -- default implementation
+vim.keymap.del('n', 'grn') -- default rename
+vim.keymap.del('n', 'grr') -- default references
+vim.keymap.del('n', 'grt') -- default type definition
+vim.keymap.del('n', 'grx') -- default run codelens
+vim.keymap.del('n', 'gO') -- default document symbol
+vim.keymap.set({ 'n', 'x' }, '<Leader>ca', function() vim.lsp.buf.code_action() end, { desc = 'Code Action' })
+vim.keymap.set('n', 'gI', function() MiniExtra.pickers.lsp({ scope = 'implementation' }) end, { desc = 'Goto Implementation' })
 vim.keymap.set('n', '<Leader>cr', function() vim.lsp.buf.rename() end, { desc = 'Rename' })
+vim.keymap.set('n', 'gr', function() MiniExtra.pickers.lsp({ scope = 'references' }) end, { desc = 'References' })
+vim.keymap.set('n', 'gy', vim.lsp.buf.type_definition, { desc = 'Goto Type Definition' })
+vim.keymap.set('n', '<leader>cc', vim.lsp.codelens.run, { desc = 'Run Codelens' })
+vim.keymap.set('n', '<leader>ss', function() MiniExtra.pickers.lsp({ scope = 'document_symbol' }) end, { desc = 'LSP Symbols' })
+
+vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = 'Goto Definition' })
+vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, { desc = 'Goto Declaration' })
+vim.keymap.set('n', '<leader>sS', function() MiniExtra.pickers.lsp({ scope = 'workspace_symbol_live' }) end, { desc = 'LSP Workspace Symbols' })
 vim.keymap.set('n', 'K', function() vim.lsp.buf.hover({ max_width = 83, max_height = 15 }) end, { desc = 'LSP Hover' })
-vim.keymap.set('n', '<leader>pU', function() vim.pack.update() end, { desc = ' Update plugins' })
+vim.keymap.del({ 's', 'i' }, '<C-S>') -- default signature help
+vim.keymap.set({ 's', 'i', 'n' }, '<C-K>', vim.lsp.buf.signature_help, { desc = 'LSP Signature Help' })
+vim.keymap.set('n', '<leader>pU', function() vim.pack.update() end, { desc = 'Update plugins' })
+
+-- MiniFiles
+vim.keymap.set('n', '<leader>e', open_explorer, { desc = 'Open Explorer' })
 
 -- MiniPick & MiniExtra Keymaps
 vim.keymap.set('n', '<leader><space>', function() MiniPick.builtin.files() end, { desc = 'Find Files' })
@@ -186,16 +208,7 @@ vim.keymap.set('n', '<leader>sM', function() MiniExtra.pickers.manpages() end, {
 vim.keymap.set('n', '<leader>sk', function() MiniExtra.pickers.keymaps() end, { desc = 'Keymaps' })
 vim.keymap.set('n', '<leader>sd', function() MiniExtra.pickers.diagnostic() end, { desc = 'Diagnostics' })
 vim.keymap.set('n', '<leader>sq', function() MiniExtra.pickers.list({ scope = 'quickfix' }) end, { desc = 'Quickfix List' })
-vim.keymap.set('n', 'gd', function() MiniExtra.pickers.lsp({ scope = 'definition' }) end, { desc = 'Goto Definition' })
-vim.keymap.set('n', 'gD', function() MiniExtra.pickers.lsp({ scope = 'declaration' }) end, { desc = 'Goto Declaration' })
-vim.keymap.set('n', 'gr', function() MiniExtra.pickers.lsp({ scope = 'references' }) end, { desc = 'References' })
-vim.keymap.set('n', 'gI', function() MiniExtra.pickers.lsp({ scope = 'implementation' }) end, { desc = 'Goto Implementation' })
-vim.keymap.set('n', 'gy', function() MiniExtra.pickers.lsp({ scope = 'type_definition' }) end, { desc = 'Goto Type Definition' })
-vim.keymap.set('n', '<leader>ss', function() MiniExtra.pickers.lsp({ scope = 'document_symbol' }) end, { desc = 'LSP Symbols' })
-vim.keymap.set('n', '<leader>sS', function() MiniExtra.pickers.lsp({ scope = 'workspace_symbol' }) end, { desc = 'LSP Workspace Symbols' })
 
--- MiniFiles
-vim.keymap.set('n', '<leader>e', open_explorer, { desc = 'Open Explorer' })
 -- stylua: ignore end
 
 --
