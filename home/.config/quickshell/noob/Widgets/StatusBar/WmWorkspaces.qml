@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell.WindowManager
 import qs.Common
 import qs.Services
 
@@ -17,7 +18,7 @@ Group {
         model: WMan.workspaces
         Rectangle {
             id: workspace
-            required property var modelData
+            required property Windowset modelData
             required property int index
 
             width: childrenRect.width
@@ -26,8 +27,8 @@ Group {
 
             ThemedText {
                 width: 18
-                color: workspace.modelData.is_active ? root.activeColor : Theme.foreground
-                text: workspace.modelData.is_active ? root.activeIcon : root.defaultIcon
+                color: workspace.modelData.active ? root.activeColor : Theme.foreground
+                text: workspace.modelData.active ? root.activeIcon : root.defaultIcon
                 horizontalAlignment: Text.AlignHCenter
             }
 
