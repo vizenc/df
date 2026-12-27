@@ -190,7 +190,7 @@ vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, { desc = 'Goto Declaration' }
 vim.keymap.set('n', '<leader>sS', function() MiniExtra.pickers.lsp({ scope = 'workspace_symbol_live' }) end, { desc = 'LSP Workspace Symbols' })
 vim.keymap.set('n', 'K', function() vim.lsp.buf.hover({ max_width = 83, max_height = 15 }) end, { desc = 'LSP Hover' })
 vim.keymap.del({ 's', 'i' }, '<C-S>') -- default signature help
-vim.keymap.set({ 's', 'i', 'n' }, '<C-K>', vim.lsp.buf.signature_help, { desc = 'LSP Signature Help' })
+vim.keymap.set({ 's', 'i' }, '<C-K>', vim.lsp.buf.signature_help, { desc = 'LSP Signature Help' })
 vim.keymap.set('n', '<leader>pU', function() vim.pack.update() end, { desc = 'Update plugins' })
 
 -- MiniFiles
