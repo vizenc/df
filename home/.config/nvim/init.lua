@@ -99,15 +99,12 @@ vim.lsp.enable({
   'tailwindcss',
   'oxlint',
   'qmlls',
-})
--- Specific formatter
-vim.lsp.enable({
   'stylua',
   'oxfmt',
 })
 local disable_formatting = {
-  lua_ls = true,
-  vtsls = true,
+  lua_ls = true, -- use stylua
+  vtsls = true, -- use oxfmt
 }
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'Disable formatting on unwanted LSPs when they attach',
@@ -123,7 +120,7 @@ vim.api.nvim_create_autocmd('BufWritePre', {
   desc = 'Format on save using whichever attached LSP still supports formatting',
   callback = function(args)
     if #vim.lsp.get_clients({ bufnr = args.buf, method = 'textDocument/formatting' }) > 0 then
-      vim.lsp.buf.format({ bufnr = args.buf, timeout_ms = 500 })
+      vim.lsp.buf.format({ bufnr = args.buf, timeout_ms = 300 })
     end
   end,
 })
